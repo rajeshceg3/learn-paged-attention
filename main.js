@@ -987,7 +987,7 @@ const arc = (a, b, u, h, out) => out.set(lerp(a.x, b.x, u), lerp(a.y, b.y, u) + 
 const pa = new THREE.Vector3(), pb = new THREE.Vector3();
 const boardProxy = { v: 1 };
 function tick() {
-  const dt = Math.min(clock.getDelta(), 0.05);
+  const dt = Math.max(0, Math.min(clock.getDelta(), 0.05));
   const t = clock.elapsedTime;
   hopMat.opacity = 0;
   flyDots.forEach((d) => (d.material.opacity = 0));
